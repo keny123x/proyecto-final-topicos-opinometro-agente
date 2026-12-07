@@ -174,3 +174,26 @@ Copia `api/.env.example` como `api/.env` para cambiar:
 los cinco estados de normalización. El último coincide con `paso1_normalizado`.
 El frontend utiliza estos textos para animar las diferencias, sin reimplementar
 la limpieza ni cambiar la predicción del pipeline. Los demás campos se conservan.
+## 🤖 Agente de Gestión de Reputación (`POST /agente`) — Proyecto Final
+
+Evolución del proyecto base **Opinómetro (v1.0)** que integra un agente de IA conectado al modelo real del primer parcial (`pipeline_modelo.pkl`) y accesible desde la interfaz web (`#agente-ia`).
+
+### Patrones Agénticos Implementados (`api/agente.py`)
+1. **Patrón 7 — Router y Especialistas (`clasificar_intencion_router`):** Clasifica la intención del usuario en 4 rutas (`ANALIZAR_RESENA`, `INFO_MODELO`, `INCOMPLETA`, `FUERA_DE_ALCANCE`) antes de consumir herramientas.
+2. **Patrón 1 — Tool Use (`herramienta_predecir_sentimiento` y `herramienta_obtener_metricas`):** Invoca el clasificador real de Regresión Logística + TF-IDF y consulta `metricas.json` para responder con datos verificables y generar trazabilidad completa (`traza`).
+
+### Configuración y Ejecución del Agente
+1. Copia `api/.env.example` como `api/.env` y añade tu clave de Google Gemini:
+   ```env
+   GEMINI_API_KEY=tu_clave_aqui
+   ```
+2. Instala las dependencias:
+   ```bash
+   pip install -r api/requirements.txt
+   ```
+3. Levanta el backend y el frontend:
+   ```bash
+   uvicorn api.main:app --reload
+   python -m http.server 5500 -d frontend
+   ```
+
