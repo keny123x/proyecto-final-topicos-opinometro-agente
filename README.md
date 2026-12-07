@@ -108,11 +108,7 @@ Ver `docs/guia_demostracion.md` y `frontend/README.md`. El frontend y el ajuste
 de descarga de NLTK se desarrollaron con asistencia de IA (Codex); el equipo debe
 revisarlos, comprenderlos y declarar ese uso en el informe, según la consigna.
 
-## 👥 Integrantes y Roles
-- **Keny (Integrante 1):** Responsable de Datos y NLP (Preprocesamiento, EDA) — *Fase Completada*
-- **Nicolás (Integrante 2):** Responsable de Modelado y Pipeline (GridSearchCV) — *Fase Completada*
-- **KAO (Integrante 3):** Responsable de Backend (FastAPI API REST) — *En espera*
-- **Angela (Integrante 4):** Responsable de Frontend (Interfaz Web / Opinómetro) — *En espera*
+
 
 ## 🛠️ Instalación y Ejecución Base
 
